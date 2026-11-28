@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TRIPOD — 운동 후 호흡 회복에서 휴식까지, 트라이포드 자세를 위한 스툴. CHAIR S.6, C512031 박준우">
+<title>TRIPOD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a product page for a student stool, quiet and exact, in the manner of a WebGi launch page
+   IDEA   one object on white; each concept slide is a pinned plate whose drawing builds as you scroll
+   PICTURE the real 3D model; outline scale figures traced from posed 3D bodies; the plate and the load in vermilion
+   COLOUR white, black, one deep vermilion #c62d18
+   TYPE   Schibsted Grotesk for Latin and numerals + IBM Plex Sans KR for Korean
+   LAYOUT nav top; hero title lower left; slides: text block upper left, drawing filling the rest */
+:root{color-scheme:light;--ink:#111;--mut:#777;--soft:#a3a3a3;--rule:#e6e6e6;--acc:#c8234f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{background:#fff;color:var(--ink)}
+body{margin:0;font:300 15px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.g{font-family:"Schibsted Grotesk","IBM Plex Sans KR",sans-serif}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+#ld{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .8s,visibility .8s}
+#ld.done{opacity:0;visibility:hidden}
+#ld b{font:600 22px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em}
+.lbar{width:96px;height:1px;background:var(--rule);overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:34px;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:18px;transition:background .3s}
+nav.solid{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+nav .logo{font:700 16px/1 "Schibsted Grotesk",sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .logo span{color:var(--ink)}
+nav a.l{font-size:14px;text-decoration:none;color:var(--mut);padding:6px 0;font-weight:400;transition:color .2s;border-bottom:1px solid transparent}
+nav a.l:hover{color:var(--ink)}
+nav a.l.on{color:var(--ink);border-color:var(--ink)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;touch-action:pan-y}
+#ov,#labels{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.dl{position:absolute;left:0;top:0;font:400 12.5px/1 "Schibsted Grotesk",sans-serif;color:var(--ink);background:#fff;padding:2px 5px;white-space:nowrap}
+main{position:relative;z-index:2}
+.paper{background:#fff}
+/* hero */
+.hero{height:100vh;height:100svh;position:relative;pointer-events:none}
+.hero .in{position:absolute;left:max(4vw,16px);bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:390px}
+.hero h1{font:600 clamp(56px,7.2vw,112px)/.9 "Schibsted Grotesk",sans-serif;letter-spacing:-.035em;margin:0 0 20px}
+.hero p{font-size:15px;line-height:1.62;margin:0;color:#333}
+.hero .meta{position:absolute;left:max(4vw,16px);top:calc(92px + env(safe-area-inset-top,0px));font-size:13px;color:var(--mut)}
+.dock{position:absolute;right:max(4vw,16px);bottom:calc(72px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:2px;pointer-events:auto}
+.dock .t{font-size:13px;color:var(--mut);margin-right:12px}
+.chip{font:500 14px/1 "Schibsted Grotesk",sans-serif;color:var(--soft);background:transparent;border:0;padding:12px 12px;cursor:pointer;min-height:44px;transition:color .2s}
+.chip:hover{color:var(--ink)}
+.chip.on{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.chip:focus-visible{outline:1px solid var(--acc);outline-offset:2px}
+.drag{position:absolute;right:max(4vw,16px);top:calc(92px + env(safe-area-inset-top,0px));font-size:13px;color:var(--mut)}
+/* shared */
+.sc{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.eb{font:400 13px/1 "Schibsted Grotesk","IBM Plex Sans KR",sans-serif;color:var(--mut);margin:0 0 16px}
+.h2{font:300 clamp(24px,2vw,30px)/1.3 "IBM Plex Sans KR",sans-serif;letter-spacing:-.03em;margin:0}
+.h2 b{font-weight:300}
+.h2 b{font-weight:500}
+.lead{font-size:14px;color:#666;margin:12px 0 0;max-width:24em;line-height:1.6;letter-spacing:-.01em}
+.cap{position:absolute;left:max(4vw,16px);bottom:calc(9vh + env(safe-area-inset-bottom,0px));max-width:340px}
+.cap h3{margin:0 0 6px;font:400 24px/1.35 "IBM Plex Sans KR",sans-serif;letter-spacing:-.03em}
+.cap p{margin:0;font-size:14px;color:var(--mut)}
+/* concept slides */
+.slide .txt{position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);width:min(320px,26vw);z-index:2}
+.slide .art{position:absolute;inset:0}
+.slide .art svg{position:absolute;width:100%;height:100%;overflow:visible}
+.slide text{font-family:"Schibsted Grotesk","IBM Plex Sans KR",sans-serif;fill:var(--ink)}
+.slide text.m{fill:var(--mut)}
+.slide text.a{fill:var(--acc)}
+.slide .ln{stroke:var(--ink);fill:none;vector-effect:non-scaling-stroke;stroke-width:1}
+.slide .hl{stroke:#d9d9d9;fill:none;vector-effect:non-scaling-stroke;stroke-width:1}
+.slide .ac{stroke:var(--acc);fill:none;vector-effect:non-scaling-stroke;stroke-width:1.5}
+.slide .bd{fill:#fff;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.slide .gb{fill:none;stroke:#cfcfcf;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.slide .pl{fill:var(--acc)}
+.slide .gp{fill:none;stroke:#c9c9c9;stroke-width:1;vector-effect:non-scaling-stroke}
+.stat{margin-top:14px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;max-width:320px}
+.stat .n{font:500 14px/1.6 "Schibsted Grotesk",sans-serif}
+.stat .n small{font-size:inherit}
+.stat .d{font-size:14px;color:#666;line-height:1.6}
+.angs{margin-top:16px;max-width:320px}
+.angs div{display:grid;grid-template-columns:48px 1fr auto;align-items:baseline;padding:3px 0;color:var(--soft);transition:color .25s;font-size:14px}
+.angs div b{font:400 14px/1.6 "Schibsted Grotesk",sans-serif}
+.angs div span{font-size:14px}
+.angs div i{font:400 14px/1.6 "Schibsted Grotesk",sans-serif;font-style:normal}
+.angs div.on{color:var(--ink)}
+.angs div.on b{color:var(--ink)}
+/* posture panel */
+#ap{position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);width:min(28vw,380px);height:440px}
+.apx{position:absolute;right:0;top:50%;width:100%;transform:translateY(-50%);opacity:0}
+.apx .num{font:500 clamp(26px,2.4vw,36px)/1.25 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0}
+.apx .nm{font:400 clamp(26px,2.4vw,36px)/1.25 "IBM Plex Sans KR",sans-serif;letter-spacing:-.035em;margin-bottom:24px}
+.apx svg{width:100%;height:auto;display:block;margin-bottom:18px}
+.apx svg .ln{stroke:var(--ink);fill:none;vector-effect:non-scaling-stroke;stroke-width:1}
+.apx svg .gp{stroke:#cfcfcf;fill:none;vector-effect:non-scaling-stroke;stroke-width:1}
+.apx svg .pl{fill:var(--acc)}
+.apx dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--ink)}
+.apx dt,.apx dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.apx dt{color:var(--mut);padding-right:24px}.apx dd{text-align:right}
+.film .stage{pointer-events:none}
+/* drawings + renders */
+.chap{padding-top:clamp(120px,16vh,180px);padding-bottom:28px;background:#fff}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--ink)}
+.sheet figure{margin:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px;cursor:zoom-in;background:#fff;display:grid;grid-template-rows:1fr auto;gap:12px;transition:background .2s}
+.sheet figure:nth-child(4n){border-right:0}
+.sheet figure:hover{background:#fafafa}
+.sheet img{width:100%;height:190px;object-fit:contain}
+.sheet figcaption{display:flex;justify-content:space-between;font-size:13px}
+.sheet figcaption b{font:400 13px/1.4 "Schibsted Grotesk",sans-serif;color:var(--mut)}
+.spec{width:100%;border-collapse:collapse;margin-top:56px;border-top:1px solid var(--ink)}
+.spec td{padding:13px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.spec td:first-child{color:var(--mut)}
+.spec td:last-child{text-align:right;white-space:nowrap;font-family:"Schibsted Grotesk","IBM Plex Sans KR",sans-serif}
+.rg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:44px}
+.rg figure{margin:0;overflow:hidden;cursor:zoom-in;position:relative;background:#ebe8e9}
+.rg img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1494/1053;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.rg figure:hover img{transform:scale(1.02)}
+.rg .a{grid-column:span 6}.rg .b{grid-column:span 3}.rg .c{grid-column:span 2}
+.rg figcaption{position:absolute;left:20px;bottom:18px;font-size:13px;color:var(--ink)}
+.rg figcaption b{font:500 13px/1 "Schibsted Grotesk",sans-serif;color:var(--ink);margin-right:10px}
+#lb{position:fixed;inset:0;z-index:70;background:rgba(255,255,255,.97);display:grid;place-items:center;padding:28px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:92svh;object-fit:contain}
+.end{min-height:90vh;display:grid;align-content:end;padding-bottom:56px;background:#fff}
+.end .big{font:400 clamp(28px,3.2vw,48px)/1.3 "IBM Plex Sans KR",sans-serif;letter-spacing:-.04em;margin:0;max-width:16em}
+.end .row{display:flex;justify-content:space-between;gap:20px;margin-top:10vh;padding-top:16px;border-top:1px solid var(--ink);flex-wrap:wrap;font-size:13px}
+.end .row b{font:700 13px/1.6 "Schibsted Grotesk",sans-serif;letter-spacing:.02em}
+@media(max-width:760px){
+ nav{gap:22px}nav a.l{font-size:13px}
+ .hero .in{bottom:calc(116px + env(safe-area-inset-bottom,0px));right:16px;max-width:none}
+ .hero h1{font-size:60px;margin-bottom:14px}.hero p{font-size:14px}
+ .dock{left:16px;right:auto;bottom:calc(52px + env(safe-area-inset-bottom,0px))}.drag{display:none}
+ .slide .txt{width:auto;left:16px;right:16px;top:calc(84px + env(safe-area-inset-top,0px));transform:none}
+ .h2{font-size:22px}.lead{font-size:13.5px;margin-top:8px}
+ .stat{margin-top:8px}
+ .angs{margin-top:8px}
+ #ap{left:16px;right:16px;width:auto;top:auto;bottom:calc(4vh + env(safe-area-inset-bottom,0px));transform:none;height:40vh}
+ .apx{top:auto;bottom:0;transform:none}.apx svg{display:none}.apx .num,.apx .nm{font-size:24px}
+ .cap{right:16px;bottom:calc(5vh + env(safe-area-inset-bottom,0px));max-width:none}
+ .sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet figure:nth-child(4n){border-right:1px solid var(--rule)}.sheet figure:nth-child(2n){border-right:0}.sheet img{height:140px}
+ .rg .b,.rg .c{grid-column:span 6}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<div id="ld"><b>TRIPOD</b><div class="lbar"><i id="lbi"></i></div></div>
+<canvas id="gl" aria-label="TRIPOD 스툴 3D 모델"></canvas>
+<svg id="ov"></svg><div id="labels"></div>
+
+<nav class="gut" id="nav">
+ <a class="logo" href="#top">TRIPOD<span>.</span></a>
+ <a class="l" href="#concept" data-s="concept">컨셉</a><a class="l" href="#drawings" data-s="drawings">도면</a><a class="l" href="#renders" data-s="renders">렌더</a>
+</nav>
+
+<main id="top">
+ <section class="hero" id="hero">
+  <div class="meta">Chair S.6 — C512031 박준우</div>
+  <div class="in">
+   <h1>TRIPOD</h1>
+   <p>운동 직후, 숨이 찬 몸은 허리를 숙이고 무릎을 짚는다. 호흡 회복을 돕는 트라이포드 자세다. TRIPOD는 이 자세에서 출발해, 몸이 버티던 무게를 대신 받으며 숨 고르기에서 휴식까지 회복을 잇는다.</p>
+  </div>
+  <div class="drag">드래그해서 돌려보기</div>
+  <div class="dock" role="group" aria-label="앞받이 각도"><span class="t">앞받이</span><button class="chip" data-a="40">40°</button><button class="chip on" data-a="75">75°</button><button class="chip" data-a="123">123°</button></div>
+ </section>
+
+ <!-- ===== CONCEPT ===== -->
+ <div id="concept">
+ <section class="sc slide" id="sA" style="height:280vh" data-beats="0,.5">
+  <div class="stage">
+   <div class="art"><svg id="svA" role="img" aria-label="운동 직후의 트라이포드 자세에서 숨 고르기와 휴식으로 이어지는 회복의 순서"></svg></div>
+   <div class="txt">
+    <h2 class="h2">호흡 회복에서 휴식까지</h2>
+    <p class="lead">운동 직후의 몸은 서서(트라이포드 1), 또는 앉아서(트라이포드 2) 숨을 고른다. 숨이 가라앉으면 기대어 쉰다. TRIPOD는 이 순서를 하나의 의자에 담았다.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sc slide" id="sB" style="height:440vh" data-beats="0,.22,.45,.62,.9">
+  <div class="stage">
+   <div class="art"><svg id="svB" role="img" aria-label="트라이포드 자세에서 상체 하중이 다리로 내려가는 경로와, 앞받이가 그 하중을 받는 경로"></svg></div>
+   <div class="txt">
+    <h2 class="h2">트라이포드의 하중 경로</h2>
+    <p class="lead">트라이포드 1, 2 모두 상체의 무게가 팔을 거쳐 무릎과 다리로 내려간다. 앞받이는 이 경로를 의자로 돌린다.</p>
+    <div class="stat"><div class="n">67.8%</div><div class="d">머리·팔·몸통이 차지하는 체중의 비율 (Winter)</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sc slide" id="sC" style="height:340vh" data-beats="0,.33,.62,.9">
+  <div class="stage">
+   <div class="art"><svg id="svC" role="img" aria-label="힌지를 중심으로 40도, 75도, 123도로 회전하는 앞받이"></svg></div>
+   <div class="txt">
+    <h2 class="h2">하나의 판, 세 개의 각도</h2>
+    <p class="lead">좌판 앞 모서리의 힌지로 회전하는 앞받이. 각도에 따라 받는 몸의 부위가 달라진다.</p>
+    <div class="angs" id="angs"><div data-a="40"><b>40°</b><span>팔, 트라이포드 2</span><i>703</i></div><div data-a="123"><b>123°</b><span>엉덩이, 트라이포드 1</span><i>834</i></div><div data-a="75"><b>75°</b><span>등, 휴식</span><i>864</i></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sc film" id="f1" style="height:900vh" data-beats="0,.2,.47,.78">
+  <div class="stage">
+   <div class="cap" data-c="a1"><p class="eb">Posture</p><h3>각도마다 다른 자세</h3><p>숨 고르기 · 기대기 · 쉬기</p></div>
+   <div id="ap">
+    <div class="apx" data-r="r40"><div class="num">40°</div><div class="nm">앉아서 숨 고르기</div><svg id="mi40" viewBox="0 0 10 10"></svg><dl><dt>자세</dt><dd>트라이포드 2</dd><dt>받는 곳</dt><dd>팔</dd><dt>판 윗변 높이</dt><dd>703 mm</dd></dl></div>
+    <div class="apx" data-r="r123"><div class="num">123°</div><div class="nm">서서 기대기</div><svg id="mi123" viewBox="0 0 10 10"></svg><dl><dt>자세</dt><dd>트라이포드 1</dd><dt>받는 곳</dt><dd>엉덩이</dd><dt>판 윗변 높이</dt><dd>834 mm</dd></dl></div>
+    <div class="apx" data-r="r75"><div class="num">75°</div><div class="nm">앉아서 쉬기</div><svg id="mi75" viewBox="0 0 10 10"></svg><dl><dt>자세</dt><dd>돌아앉아 기대기</dd><dt>받는 곳</dt><dd>등</dd><dt>판 윗변 높이</dt><dd>864 mm</dd></dl></div>
+   </div>
+  </div>
+ </section>
+ </div>
+
+ <!-- ===== DRAWINGS ===== -->
+ <section class="chap gut" id="drawings" style="padding-bottom:0">
+  <p class="eb">Drawings</p>
+  <h2 class="h2">삼각형 네 장과 힌지 하나</h2>
+  <p class="lead" style="margin-top:10px">Scale 1:10 · mm</p>
+ </section>
+ <section class="sc film" id="f2" style="height:900vh" data-beats="0,.24,.36,.48,.66,.86">
+  <div class="stage">
+   <div class="cap" data-c="b1"><p class="eb">Side</p><h3>앞으로 7° 기운 좌판</h3><p>좌판 뒤 519 · 힌지 축 445</p></div>
+   <div class="cap" data-c="b2"><p class="eb">Angle</p><h3>각도별 판 윗변 높이</h3><p>40° · 75° · 123°</p></div>
+   <div class="cap" data-c="b3"><p class="eb">Front</p><h3>역삼각형 앞받이</h3><p>위로 넓어지는 판, 아래로 좁아지는 몸체</p></div>
+   <div class="cap" data-c="b4"><p class="eb">Top</p><h3>판 쪽으로 좁아지는 좌판</h3></div>
+  </div>
+ </section>
+ <section class="paper gut" style="padding-block:24px 120px">
+  <div class="sheet" id="sheet"></div>
+  <div style="overflow-x:auto"><table class="spec"><tbody>
+   <tr><td>몸체 길이 × 폭</td><td>640 × 513 mm</td></tr>
+   <tr><td>좌판 높이 (뒤 / 힌지)</td><td>519 / 445 mm</td></tr>
+   <tr><td>좌판 기울기</td><td>7°</td></tr>
+   <tr><td>판 두께</td><td>50 mm</td></tr>
+   <tr><td>앞받이 각도</td><td>40° / 75° / 123°</td></tr>
+   <tr><td>재료</td><td>나무 몸체, 회색 플라스틱 앞받이</td></tr>
+  </tbody></table></div>
+ </section>
+
+ <!-- ===== RENDERS ===== -->
+ <section class="chap gut" id="renders" style="padding-bottom:120px">
+  <p class="eb">Renders</p>
+  <h2 class="h2">무게를 받는 나무, 몸을 받는 판</h2>
+  <div class="rg" id="rg"></div>
+ </section>
+
+ <section class="end gut">
+  <p class="big">숨 고르기에서 휴식까지,<br>판 하나의 각도로.</p>
+  <div class="row"><b>TRIPOD</b><span>Chair S.6</span><span>C512031 박준우</span></div>
+ </section>
+</main>
+<div id="lb" hidden><img alt=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>C((p-a)/(b-a)),ez=t=>t*t*(3-2*t),L=(a,b,t)=>a+(b-a)*t;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const prog=el=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return C(-r.top/h)};
+const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+const ld=$('#ld'),lbi=$('#lbi');let loaded=0;const lp=v=>{loaded=Math.max(loaded,v);lbi.style.width=loaded*100+'%';if(loaded>=1)setTimeout(()=>ld.classList.add('done'),250)};
+setTimeout(()=>lp(1),7000);lp(.15);
+
+/* ---------- static content ---------- */
+const DW=[['d03','측면'],['d01','정면'],['d02','후면'],['d04','평면'],['d06','측면 · 앞받이 40°'],['d05','측면 · 앞받이 75°'],['d07','측면 · 앞받이 123°']];
+$('#sheet').innerHTML=DW.map((d,i)=>`<figure class="${i==6?'':''}"><img src="${d[0]}.png" alt="${d[1]} 도면" loading="lazy"><figcaption><span>${d[1]}</span><b>1:10</b></figcaption></figure>`).join('')+`<figure style="cursor:default;display:grid;align-content:end"><span style="color:var(--mut);font-size:13px">도면 7장<br>Scale 1:10</span></figure>`;
+const RG=[['hero','a','',''],['sub','b','','뒤에서 본 앞받이와 힌지'],['sit40','b','40°','앉아서 숨 고르기'],['stand123','b','123°','서서 기대기'],['rest75','b','75°','앉아서 쉬기']];
+$('#rg').innerHTML=RG.map(r=>`<figure class="${r[1]}"><img src="${r[0]}.jpg" alt="TRIPOD 렌더 ${r[3]}" loading="lazy">${r[3]?`<figcaption><b>${r[2]}</b>${r[3]}</figcaption>`:''}</figure>`).join('');
+const lb=$('#lb');document.addEventListener('click',e=>{const f=e.target.closest('.sheet figure img,.rg figure');if(f){const im=f.tagName=='IMG'?f:f.querySelector('img');lb.querySelector('img').src=im.src;lb.hidden=false}});
+lb.addEventListener('click',()=>lb.hidden=true);addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+
+/* ---------- concept slides: drawings built from traced 3D bodies, animated by scroll ---------- */
+const ACC='#c8234f',PIV=[600,-445],A0=75.3;
+let SIL=null;
+const f1=v=>+v.toFixed(1);
+const P=(d,c,x='')=>`<path d="${d}" class="${c}" fill-rule="evenodd" ${x}/>`;
+const L_=(pts,c='ln',x='')=>`<path d="M${pts.map(p=>f1(p[0])+','+f1(p[1])).join('L')}" class="${c}" ${x}/>`;
+const T_=(x,y,t,o={})=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${o.a||'start'}" class="${o.c||''}" font-size="${o.fs}" ${o.w?`font-weight="${o.w}"`:''} opacity="${o.op??1}" dy=".35em">${t}</text>`;
+const plateAt=(a,c,x='')=>`<path d="${SIL.chair_only.plate}" class="${c}" fill-rule="evenodd" transform="rotate(${f1(-(a-A0))} ${PIV[0]} ${PIV[1]})" ${x}/>`;
+function arrow(a,b,k,t=1,c='ac'){ // drawn length fraction t, open chevron head sized in px
+ const e=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];if(t<=0)return '';const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,h=9/k,w=5/k;
+ return L_([a,e],c)+(t>.98?L_([[e[0]-ux*h-uy*w,e[1]-uy*h+ux*w],e,[e[0]-ux*h+uy*w,e[1]-uy*h-ux*w]],c):'')}
+function fit(svg,B,stage){const W=stage.clientWidth,H=stage.clientHeight,nar=W<760,g=Math.max(W*.04,16);let r;
+ if(nar){const tb=stage.querySelector('.txt').getBoundingClientRect(),sb=stage.getBoundingClientRect();r=[g,tb.bottom-sb.top+18,W-g,H-H*.05]}
+ else r=[g,H*.14,W*.64,H*.88];
+ const cw=B[2]-B[0],ch=B[3]-B[1],rw=r[2]-r[0],rh=r[3]-r[1],k=Math.min(rw/cw,rh/ch);
+ const x0=B[0]-(r[0]+(rw-cw*k)/2)/k,y0=B[1]-(r[1]+(rh-ch*k)/2)/k;svg.setAttribute('viewBox',`${f1(x0)} ${f1(y0)} ${f1(W/k)} ${f1(H/k)}`);return {k,nar}}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const sg=(p,a,b)=>ease(Math.min(1,Math.max(0,(p-a)/(b-a))));
+
+function drawA(p){const sv=$('#svA');if(!SIL||!sv)return;const {k}=fit(sv,[-330,-2330,3370,180],$('#sA .stage'));const fs=13/k;
+ const X2=1150,X3=2500;let g='';
+ g+=L_([[-300,0],[3350,0]],'ln');
+ const o2=sg(p,.18,.32),o3=sg(p,.44,.58);
+ [['운동 직후',-300,1],['숨 고르기',880,o2],['휴식',2330,o3]].forEach(([t,x,on])=>g+=T_(x,-2250,t,{fs,op:.3+.7*on}));
+ const N=80,pts=[];for(let i=0;i<=N;i++){const u=i/N,x=-280+u*3600,amp=120*Math.exp(-u*2.8)+12,base=-1880+330*(1-Math.exp(-u*2.2)),fq=10-6*u;pts.push([x,base+amp*Math.sin(u*Math.PI*2*fq)])}
+ const nd=Math.max(2,Math.round(N*(.12+.88*sg(p,0,.68))));g+=L_(pts.slice(0,nd),'ac');
+ g+=T_(-300,-2085,'호흡',{fs,c:'m'});if(nd>=N)g+=T_(3340,-1640,'안정',{fs,c:'m',a:'end'});
+ g+=P(SIL.tri.person,'bd');
+ g+=`<g transform="translate(${X2},0)" opacity="${.12+.88*o2}">${P(SIL.c40.base,'bd')}${P(SIL.c40.plate,'pl')}${P(SIL.c40.person,'bd')}</g>`;
+ g+=`<g transform="translate(${X3},0)" opacity="${.12+.88*o3}">${P(SIL.c75.base,'bd')}${P(SIL.c75.plate,'pl')}${P(SIL.c75.person,'bd')}</g>`;
+ [['트라이포드 1',150,1],['트라이포드 2',X2+520,o2],['휴식',X3+330,o3]].forEach(([t,x,o])=>g+=T_(x,120,t,{fs,a:'middle',c:'m',op:.3+.7*o}));
+ sv.innerHTML=g}
+
+function drawB(p){const sv=$('#svB');if(!SIL||!sv)return;const {k}=fit(sv,[-320,-1700,2700,230],$('#sB .stage'));const fs=13/k,o=34,X=1380;let g='';
+ const ph=sg(p,.46,.56);         // 0 = standing pair, 1 = seated pair
+ g+=L_([[-300,0],[2680,0]],'ln');
+ // standing pair
+ if(ph<1){const K=SIL.tri.kp,op=1-ph;let s='';
+  s+=T_(-300,-1620,'트라이포드 1',{fs})+T_(1120,-1620,'TRIPOD 123°',{fs,op:.3+.7*sg(p,.2,.28)});
+  s+=P(SIL.tri.person,'bd');
+  s+=arrow([K.sh[0]+o,K.sh[1]+40],[K.hand[0]+o+4,K.hand[1]-40],k,sg(p,.03,.1));
+  s+=arrow([K.kneeR[0]+o+8,K.kneeR[1]+40],[K.ank[0]+o,K.ank[1]-30],k,sg(p,.09,.15));
+  s+=arrow([K.ank[0]+70,-150],[K.ank[0]+70,-8],k,sg(p,.14,.19))+T_(K.ank[0]+110,-200,'다리로',{fs,c:'m',op:sg(p,.14,.19)});
+  const ob=sg(p,.2,.28);
+  s+=`<g transform="translate(${X},0)" opacity="${.12+.88*ob}">${P(SIL.c123.base,'bd')}${P(SIL.c123.plate,'pl')}${P(SIL.c123.person,'bd')}</g>`;
+  s+=arrow([X+640,-1010],[X+515,-918],k,sg(p,.28,.34))+arrow([X+612,-400],[X+632,-30],k,sg(p,.33,.39));
+  s+=arrow([X+660,-150],[X+660,-8],k,sg(p,.38,.43))+T_(X+700,-200,'의자로',{fs,c:'m',op:sg(p,.38,.43)});
+  g+=`<g opacity="${op}">${s}</g>`}
+ // seated pair
+ if(ph>0){const K=SIL.stri.kp;let s='';
+  s+=T_(-300,-1620,'트라이포드 2',{fs})+T_(1120,-1620,'TRIPOD 40°',{fs,op:.3+.7*sg(p,.7,.78)});
+  s+=`<g transform="translate(80,0)">`+L_([[-200,-450],[200,-450]],'ln')+L_([[-180,-450],[-195,0]],'ln')+L_([[180,-450],[195,0]],'ln')+P(SIL.stri.person,'bd')+
+   arrow([K.sh[0]+o,K.sh[1]+30],[K.hand[0]+o-10,K.hand[1]-40],k,sg(p,.56,.62))+
+   arrow([K.kneeR[0]+o+12,K.kneeR[1]+40],[K.ank[0]+o,K.ank[1]-30],k,sg(p,.61,.66))+
+   arrow([K.ank[0]+70,-150],[K.ank[0]+70,-8],k,sg(p,.65,.7))+T_(K.ank[0]+110,-200,'다리로',{fs,c:'m',op:sg(p,.65,.7)})+'</g>';
+  const ob=sg(p,.7,.78),Xs=X+120;
+  s+=`<g transform="translate(${Xs},0)" opacity="${.12+.88*ob}">${P(SIL.c40.base,'bd')}${P(SIL.c40.plate,'pl')}${P(SIL.c40.person,'bd')}</g>`;
+  s+=arrow([Xs+806,-880],[Xs+806,-728],k,sg(p,.78,.84))+arrow([Xs+612,-400],[Xs+632,-30],k,sg(p,.83,.89));
+  s+=arrow([Xs+660,-150],[Xs+660,-8],k,sg(p,.88,.93))+T_(Xs+700,-200,'의자로',{fs,c:'m',op:sg(p,.88,.93)});
+  g+=`<g opacity="${ph}">${s}</g>`}
+ sv.innerHTML=g}
+
+const angAt=p=>p<.22?40:p<.38?40+(122.9-40)*ease((p-.22)/.16):p<.5?122.9:p<.66?122.9+(75.3-122.9)*ease((p-.5)/.16):75.3;
+function drawC(p){const sv=$('#svC');if(!SIL||!sv)return;const {k}=fit(sv,[-120,-1160,1420,140],$('#sC .stage'));const fs=13/k,a=angAt(p);let g='';
+ const lab=(an,r)=>[PIV[0]+r*Math.cos(an*Math.PI/180),PIV[1]-r*Math.sin(an*Math.PI/180)];
+ g+=L_([[-100,0],[1400,0]],'ln')+P(SIL.chair_only.base,'bd');
+ [40,75.3,122.9].forEach(b=>g+=plateAt(b,'gp'));
+ const r0=lab(40,580),r1=lab(122.9,580);g+=`<path d="M${f1(r0[0])},${f1(r0[1])}A580,580 0 0 0 ${f1(r1[0])},${f1(r1[1])}" class="hl"/>`;
+ [[40,'40°','start'],[75.3,'75°','middle'],[122.9,'123°','end']].forEach(([b,n,an])=>{const on=Math.abs(a-b)<1.5,q=lab(b,580),q2=lab(b,600),t=lab(b,650);
+  g+=L_([q,q2],on?'ac':'ln')+T_(t[0],t[1],n,{fs,a:an,op:on?1:.35})});
+ g+=plateAt(a,'pl');
+ const cur=lab(a,580);g+=`<circle cx="${f1(cur[0])}" cy="${f1(cur[1])}" r="${3.5/k}" fill="${ACC}"/>`;
+ g+=`<circle cx="${PIV[0]}" cy="${PIV[1]}" r="${5/k}" fill="#fff" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+ g+=L_([PIV,[PIV[0]+120,PIV[1]+120],[PIV[0]+250,PIV[1]+120]],'ln')+T_(PIV[0]+266,PIV[1]+120,'힌지, 높이 445',{fs,c:'m'});
+ sv.innerHTML=g;
+ $$('#angs div').forEach(d=>d.classList.toggle('on',Math.abs(+d.dataset.a-a)<2))}
+
+function drawMinis(){[40,75,123].forEach(a=>{let m=L_([[-60,0],[1180,0]],'ln')+P(SIL.chair_only.base,'ln');
+  [40,75.3,122.9].forEach(b=>{m+=Math.round(b)==a?plateAt(b,'pl'):plateAt(b,'gp')});
+  const s=$('#mi'+a);s.setAttribute('viewBox','-80 -1000 1300 1060');s.innerHTML=m})}
+const slides=[['sA',drawA],['sB',drawB],['sC',drawC]];
+function upSlides(force){if(!SIL)return;slides.forEach(([id,fn])=>{const el=document.getElementById(id);if(force||vis(el))fn(prog(el))})}
+fetch('sil.json').then(r=>r.json()).then(S=>{SIL=S;drawMinis();upSlides(true)});
+addEventListener('resize',()=>upSlides(true));
+/* ---------- nav state ---------- */
+const nav=$('#nav'),links=$$('nav a.l');
+function upNav(){nav.classList.toggle('solid',scrollY>innerHeight*.6);const y=scrollY+innerHeight*.4;let cur='';
+ [['concept',$('#concept')],['drawings',$('#drawings')],['renders',$('#renders')]].forEach(([k,el])=>{if(el.offsetTop<=y)cur=k});
+ if(scrollY>$('#renders').offsetTop+$('#renders').offsetHeight-innerHeight*.3)cur='renders';links.forEach(a=>a.classList.toggle('on',a.dataset.s===cur))}
+
+/* ---------- 3D ---------- */
+let render3D=()=>{};
+const heroAng={v:75,t:75};
+$$('.chip').forEach(b=>b.onclick=()=>{heroAng.t=+b.dataset.a;$$('.chip').forEach(c=>c.classList.toggle('on',c===b))});
+if(window.THREE){const T=THREE,cv=$('#gl');let rd;try{rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){}
+if(rd){
+ rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.01,200);
+ if(T.RoomEnvironment){const pm=new T.PMREMGenerator(rd);sc.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture}
+ sc.add(new T.HemisphereLight(0xffffff,0xd8d6d0,.35));
+ const sun=new T.DirectionalLight(0xffffff,1.2);sun.position.set(-1.2,3,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-1.3,right:1.3,top:1.3,bottom:-1.3,near:.5,far:8});sun.shadow.radius=8;sun.shadow.bias=-.0005;sc.add(sun);
+ const gnd=new T.Mesh(new T.PlaneGeometry(10,10),new T.ShadowMaterial({opacity:0}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;sc.add(gnd);
+ const tex=new T.TextureLoader().load('wood.jpg');tex.wrapS=tex.wrapT=T.MirroredRepeatWrapping;tex.encoding=T.sRGBEncoding;tex.anisotropy=8;
+ const mW=new T.MeshStandardMaterial({map:tex,roughness:.75,envMapIntensity:.6,transparent:true});
+ const mP=new T.MeshStandardMaterial({color:0xc4c8ce,roughness:.5,envMapIntensity:.8,transparent:true});
+ const mO=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ const mE=new T.LineBasicMaterial({color:0x111111,transparent:true,toneMapped:false});
+ const mH=new T.MeshStandardMaterial({color:0x2a2a2a,roughness:.55,envMapIntensity:.8,transparent:true});
+ const chair=new T.Group(),pg=new T.Group();sc.add(chair);chair.add(pg);
+ const geo=d=>{const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(d.p,3));q.setAttribute('normal',new T.Float32BufferAttribute(d.n,3));q.setAttribute('uv',new T.Float32BufferAttribute(d.uv,2));return q};
+ const parts=[];let A0=75.3,top0=new T.Vector3(),plateV=null,baseV=null,ready=false;const people={};
+ const dimG=new T.Group();sc.add(dimG);const sets={};const LBL=$('#labels'),ov=$('#ov');
+ const ctl=new T.OrbitControls(cam,cv);ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=.6;ctl.minPolarAngle=.6;ctl.maxPolarAngle=1.5;ctl.target.set(0,.4,0);
+ cam.position.set(2.15,1.2,2.35);ctl.update();
+ cv.addEventListener('pointerdown',()=>{ctl.autoRotate=false;$('.drag').style.opacity=0});
+ fetch('chair.json').then(r=>r.json()).then(j=>{
+  const add=(g,m,par)=>{const s=new T.Mesh(g,m);s.castShadow=s.receiveShadow=true;const o=new T.Mesh(g,mO);o.renderOrder=-1;const e=new T.LineSegments(new T.EdgesGeometry(g,22),mE);par.add(o,s,e);parts.push({s,o,e})};
+  const bg=geo(j.base),pgm=geo(j.plate);add(bg,mW,chair);add(pgm,mP,pg);pg.position.set(...j.pivot);A0=j.plateAngle0;
+  baseV=bg.attributes.position.array;plateV=pgm.attributes.position.array;
+  const d0=[Math.cos(A0*Math.PI/180),Math.sin(A0*Math.PI/180)];let mx=-1;
+  for(let i=0;i<plateV.length;i+=3)mx=Math.max(mx,plateV[i]*d0[0]+plateV[i+1]*d0[1]);
+  let n=0;for(let i=0;i<plateV.length;i+=3){if(plateV[i]*d0[0]+plateV[i+1]*d0[1]>mx-.004){top0.x+=plateV[i];top0.y+=plateV[i+1];n++}}top0.multiplyScalar(1/n);
+  buildDims();ready=true;lp(.8);frame(true);requestAnimationFrame(()=>lp(1));
+  fetch('people.json').then(r=>r.json()).then(pp=>{for(const k in pp){const q=pp[k],P=new Int16Array(Uint8Array.from(atob(q.p),c=>c.charCodeAt(0)).buffer),I=new Uint32Array(Uint8Array.from(atob(q.i),c=>c.charCodeAt(0)).buffer);
+   const f=new Float32Array(P.length);for(let i=0;i<P.length;i++)f[i]=P[i]/1000;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(f,3));g.setIndex(new T.BufferAttribute(I,1));g.computeVertexNormals();
+   const m=new T.Mesh(g,mH.clone());m.castShadow=true;m.visible=false;sc.add(m);people[k]=m}});
+ }).catch(()=>lp(1));
+
+ const piv=()=>pg.position,V3=(x,y,z)=>new T.Vector3(x,y,z);
+ const topAt=a=>{const r=(a-A0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return V3(piv().x+top0.x*c-top0.y*s,piv().y+top0.x*s+top0.y*c,0)};
+ function extentAt(a){const r=(a-A0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r),b={x0:1e9,x1:-1e9,y1:-1e9,z0:1e9,z1:-1e9};
+  const acc=(x,y,z)=>{b.x0=Math.min(b.x0,x);b.x1=Math.max(b.x1,x);b.y1=Math.max(b.y1,y);b.z0=Math.min(b.z0,z);b.z1=Math.max(b.z1,z)};
+  for(let i=0;i<baseV.length;i+=3)acc(baseV[i],baseV[i+1],baseV[i+2]);
+  for(let i=0;i<plateV.length;i+=3){const x=plateV[i],y=plateV[i+1];acc(piv().x+x*c-y*s,piv().y+x*s+y*c,plateV[i+2])}return b}
+ function mkSet(k){const mat=new T.LineBasicMaterial({color:0x111111,transparent:true,depthTest:false,toneMapped:false});const grp=new T.Group();dimG.add(grp);sets[k]={mat,grp,labels:[]}}
+ function dimLine(set,a,b,off,label){const g=sets[set];const A=a.clone().add(off),B=b.clone().add(off),u=B.clone().sub(A).normalize(),o=off.clone().normalize(),tk=.012;const pts=[A,B];
+  [A,B].forEach(P=>pts.push(P.clone().addScaledVector(u,-tk).addScaledVector(o,tk),P.clone().addScaledVector(u,tk).addScaledVector(o,-tk)));
+  pts.push(a.clone().addScaledVector(o,.012),A.clone().addScaledVector(o,.018),b.clone().addScaledVector(o,.012),B.clone().addScaledVector(o,.018));
+  g.grp.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),g.mat));const el=document.createElement('div');el.className='dl';el.textContent=label;LBL.appendChild(el);g.labels.push({el,p:A.clone().lerp(B,.5)})}
+ let angDyn=null;
+ function buildDims(){['side','front','top','ang'].forEach(mkSet);const b=extentAt(75.3),base={x0:1e9,x1:-1e9,y1:-1e9,z0:1e9,z1:-1e9};
+  for(let i=0;i<baseV.length;i+=3){base.x0=Math.min(base.x0,baseV[i]);base.x1=Math.max(base.x1,baseV[i]);base.y1=Math.max(base.y1,baseV[i+1]);base.z0=Math.min(base.z0,baseV[i+2]);base.z1=Math.max(base.z1,baseV[i+2])}
+  const mm=v=>String(Math.round(v*1000)),Z=.3,g=.075;
+  dimLine('side',V3(base.x0,0,Z),V3(base.x1,0,Z),V3(0,-g,0),mm(base.x1-base.x0));
+  dimLine('side',V3(base.x0,0,Z),V3(base.x0,base.y1,Z),V3(-g,0,0),mm(base.y1));
+  dimLine('side',V3(base.x1,0,Z),V3(base.x1,piv().y,Z),V3(g,0,0),mm(piv().y));
+  const X=.6;dimLine('front',V3(X,0,b.z1),V3(X,0,b.z0),V3(0,-g,0),mm(b.z1-b.z0));
+  dimLine('front',V3(X,0,b.z0),V3(X,b.y1,b.z0),V3(0,0,-g),mm(b.y1));
+  dimLine('front',V3(X,0,base.z1),V3(X,base.y1,base.z1),V3(0,0,g),mm(base.y1));
+  const Y=1.2;dimLine('top',V3(b.x0,Y,b.z1),V3(b.x1,Y,b.z1),V3(0,0,g),mm(b.x1-b.x0));
+  dimLine('top',V3(b.x0,Y,b.z1),V3(b.x0,Y,b.z0),V3(-g,0,0),mm(b.z1-b.z0));
+  const s=sets.ang,arcG=new T.BufferGeometry().setFromPoints(Array.from({length:65},()=>V3(0,0,0)));s.grp.add(new T.Line(arcG,s.mat));
+  const hor=new T.BufferGeometry().setFromPoints([V3(0,0,0),V3(0,0,0)]);s.grp.add(new T.Line(hor,s.mat));
+  const hG=new T.BufferGeometry().setFromPoints(Array.from({length:8},()=>V3(0,0,0)));s.grp.add(new T.LineSegments(hG,s.mat));
+  const la=document.createElement('div'),lh=document.createElement('div');la.className=lh.className='dl';LBL.append(la,lh);s.labels.push({el:la,p:V3()},{el:lh,p:V3()});
+  angDyn=a=>{const P=piv(),R=.17,ps=arcG.attributes.position;for(let i=0;i<65;i++){const t=a*Math.PI/180*i/64;ps.setXYZ(i,P.x+R*Math.cos(t),P.y+R*Math.sin(t),Z)}ps.needsUpdate=true;
+   hor.attributes.position.setXYZ(0,P.x,P.y,Z);hor.attributes.position.setXYZ(1,P.x+R+.04,P.y,Z);hor.attributes.position.needsUpdate=true;
+   const tm=a*Math.PI/360;s.labels[0].p.set(P.x+(R+.05)*Math.cos(tm),P.y+(R+.05)*Math.sin(tm),Z);la.textContent=Math.round(a)+'°';
+   const tp=topAt(a),xd=Math.max(base.x1,tp.x)+.12,h=hG.attributes.position;
+   [[xd,0],[xd,tp.y],[tp.x+.02,tp.y],[xd+.012,tp.y],[xd-.012,-.012],[xd+.012,.012],[xd-.012,tp.y-.012],[xd+.012,tp.y+.012]].forEach((q,i)=>h.setXYZ(i,q[0],q[1],Z));h.needsUpdate=true;
+   s.labels[1].p.set(xd,tp.y/2,Z);lh.textContent=Math.round(tp.y*1000)}}
+
+ // ---- film keyframes
+ const D={az:0,el:0,fov:5,h:1.35,tx:0,ty:.43,vx:0,vy:0,shade:0,edge:0,svg:0,q:0,fill:1,ang:75.3,side:0,dang:0,front:0,top:0,p40:0,p75:0,p123:0,r40:0,r75:0,r123:0};
+ const track=(fn)=>{const KS=[];let cur={...D};const k=(p,ch)=>{cur={...cur,...ch};KS.push([p,{...cur}])};fn(k);return KS};
+ const cz=(pre,n,N)=>{const o={};for(let i=1;i<=N;i++)o[pre+i]=i==n?1:0;return o};
+ const F1=track(k=>{const c=n=>cz('a',n,4);
+  k(0,{shade:1,az:-38,el:14,fov:28,h:1.6,ty:.5,...c(1)});k(.1,{});
+  k(.16,{az:-60,el:12,vx:-.2,h:2.0,ty:.62,...c(0)});
+  k(.2,{ang:40.1,p40:1,r40:1,...c(2)});k(.34,{});k(.38,{p40:0,r40:0,...c(0)});
+  k(.4,{ang:122.9,az:-70});k(.47,{p123:1,r123:1,...c(3)});k(.62,{});k(.66,{p123:0,r123:0,...c(0)});
+  k(.68,{ang:75.3,az:35});k(.76,{p75:1,r75:1,...c(4)});k(1,{})});
+ const F2=track(k=>{const c=n=>cz('b',n,4);
+  k(0,{edge:1,side:1,...c(1)});k(.14,{});
+  k(.24,{side:0,dang:1,ang:40.1,...c(2)});k(.27,{});k(.36,{ang:122.9});k(.39,{});k(.48,{ang:75.3});k(.52,{});
+  k(.66,{dang:0,front:1,az:90,ty:.45,h:1.3,...c(3)});k(.74,{});
+  k(.86,{front:0,top:1,az:0,el:89.5,ty:0,tx:.05,h:1.1,...c(4)});k(1,{})});
+ const state=(KS,p)=>{let i=0;while(i<KS.length-1&&p>KS[i+1][0])i++;const [pa,A]=KS[i],[pb,B]=KS[Math.min(i+1,KS.length-1)];const t=pb>pa?ez(C((p-pa)/(pb-pa))):0;const o={};for(const n in A)o[n]=L(A[n],B[n],t);return o};
+ const HERO={...D,shade:1,fov:30};
+
+ let Wd=1,Ht=1;const size=()=>{Wd=innerWidth;Ht=innerHeight;rd.setSize(Wd,Ht,false);{const off=cam.position.clone().sub(ctl.target);off.setLength(Wd<760?4.6:3.4);cam.position.copy(ctl.target).add(off)}cam.aspect=Wd/Ht;cam.updateProjectionMatrix();ov.setAttribute('viewBox',`0 0 ${Wd} ${Ht}`)};addEventListener('resize',size);size();
+ const proj=v=>{const p=v.clone().project(cam);return [(p.x+1)/2*Wd,(1-p.y)/2*Ht]};
+ const capsF1=$$('#f1 .cap'),capsF2=$$('#f2 .cap'),apx=$$('.apx');
+ function apply(s,orbit,caps){const narrow=Wd<760;
+  if(!orbit){let h=s.h;const asp=Wd/Ht;if(asp<1.25)h*=Math.max(1,(narrow?1.15:1.25)/asp);cam.fov=s.fov;
+   const d=h/2/Math.tan(s.fov*Math.PI/360),az=s.az*Math.PI/180,el=s.el*Math.PI/180;cam.position.set(s.tx+d*Math.cos(el)*Math.sin(az),s.ty+d*Math.sin(el),d*Math.cos(el)*Math.cos(az));cam.near=d/50;cam.far=d*4;cam.lookAt(s.tx,s.ty,0);
+   const pan=Math.max(s.r40,s.r75,s.r123);cam.setViewOffset(Wd,Ht,narrow?0:-s.vx*Wd,narrow?pan*.2*Ht:0,Wd,Ht)}
+  else{cam.fov=30;cam.near=.05;cam.far=50;ctl.update();cam.setViewOffset(Wd,Ht,narrow?0:-.17*Wd,narrow?.2*Ht:0,Wd,Ht)}
+  cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  pg.rotation.z=(s.ang-A0)*Math.PI/180;
+  mW.opacity=mP.opacity=s.shade;mW.depthWrite=mP.depthWrite=s.shade>.98;parts.forEach(q=>{q.s.visible=s.shade>.01;q.o.visible=s.shade<.99;q.e.visible=s.edge>.01});mE.opacity=s.edge;gnd.material.opacity=.14*s.shade;
+  for(const a of ['40','75','123']){const m=people[a];if(!m)continue;const o=s['p'+a];m.visible=o>.01;m.material.opacity=o;m.material.depthWrite=o>.98}
+  if(angDyn)angDyn(s.ang);
+  for(const n of ['side','front','top','ang']){const g=sets[n];const o=s[n==='ang'?'dang':n];g.mat.opacity=o;g.grp.visible=o>.01;g.labels.forEach(l=>{if(o<.01){l.el.style.opacity=0;return}const q=proj(l.p);l.el.style.opacity=o;l.el.style.transform=`translate(${q[0]}px,${q[1]}px) translate(-50%,-50%)`})}
+  if(s.svg>.01){const qd=[[-.32,.519],[.28,.445],[.32,0],[-.302,0]],rc=[[-.32,.519],[.32,.519],[.32,0],[-.32,0]];
+   const P=qd.map((v,i)=>proj(V3(L(rc[i][0],v[0],s.q),L(rc[i][1],v[1],s.q),0))),A=proj(V3(piv().x,piv().y,0)),B=proj(topAt(s.ang)),w=Math.abs(proj(V3(0,0,0))[0]-proj(V3(.1,0,0))[0])*.22;
+   ov.innerHTML=`<g opacity="${s.svg}"><path d="M${P.map(p=>p.join(',')).join('L')}Z" fill="#e03e1c" fill-opacity="${s.fill}" stroke="#111" stroke-opacity="${1-s.fill}" stroke-width="2.2"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#111" stroke-width="${Math.max(6,w)}"/></g>`}else ov.innerHTML='';
+  if(caps===capsF1)apx.forEach(e=>{const o=s[e.dataset.r];e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden';e.style.marginTop=((1-o)*16)+'px'})
+  if(caps)caps.forEach(c=>{const o=s[c.dataset.c]||0;c.style.opacity=o;c.style.transform=`translateY(${(1-o)*10}px)`;c.style.visibility=o>.01?'visible':'hidden'});
+  rd.render(sc,cam)}
+ const hero=$('#hero'),f1=$('#f1'),f2=$('#f2');let mode='',dirty=true;
+ function frame(force){if(!ready)return;const hv=hero.getBoundingClientRect().bottom>0;let m='off';
+  if(vis(f1))m='f1';else if(vis(f2))m='f2';else if(hv)m='hero';
+  if(m!==mode){mode=m;cv.style.visibility=m==='off'?'hidden':'visible';cv.style.pointerEvents=m==='hero'&&Wd>=760?'auto':'none';ctl.enabled=m==='hero';if(m!=='hero')cam.clearViewOffset();if(m!=='f1'&&m!=='f2'){ov.innerHTML='';for(const n in sets){sets[n].labels.forEach(l=>l.el.style.opacity=0)}}}
+  if(m==='hero'){heroAng.v+=(heroAng.t-heroAng.v)*.08;apply({...HERO,ang:heroAng.v},true,null)}
+  else if(m==='f1')apply(state(F1,prog(f1)),false,capsF1);
+  else if(m==='f2')apply(state(F2,prog(f2)),false,capsF2)}
+ render3D=frame;
+ (function loop(){requestAnimationFrame(loop);if(mode==='hero'||mode==='')frame()})();
+}}
+
+/* ---------- scroll loop ---------- */
+function tick(){upNav();upSlides();render3D()}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
+/* presenter keys */
+const beats=()=>{const B=[0];$$('.sc').forEach(s=>s.dataset.beats.split(',').map(Number).forEach(f=>B.push(Math.round(s.offsetTop+f*(s.offsetHeight-innerHeight)))));['#concept','#drawings','#renders'].forEach(q=>B.push($(q).offsetTop));const sh=$('#sheet').closest('section');B.push(sh.offsetTop-40);B.push(document.documentElement.scrollHeight-innerHeight);return B.sort((a,b)=>a-b)};
+addEventListener('keydown',e=>{if(!lb.hidden)return;const nx=['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key),pv=['ArrowUp','PageUp','ArrowLeft'].includes(e.key);if(!nx&&!pv)return;e.preventDefault();
+ const B=beats(),y=scrollY,t=nx?B.find(b=>b>y+4):[...B].reverse().find(b=>b<y-4);if(t!==undefined)scrollTo({top:t,behavior:'smooth'})});
+}
+</script>
+
+</body>
+</html>
